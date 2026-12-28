@@ -1,0 +1,44 @@
+name: Publish stable APK download
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stable-apk-${{ github.event.release.id || 'latest' }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Add a fixed filename for the README download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id || 'latest' }}
+        run: |
+          set -euo pipefail
+          alias_name=Brevio-arm64.apk
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" > release.json
+          jq -e '.draft == false and .prerelease == false' release.json >/dev/null
+
+          if jq -e --arg name "$alias_name" 'any(.assets[]; .name == $name and .state == "uploaded")' release.json >/dev/null; then
+            echo "The stable download is already available."
+            exit 0
+          fi
+
+          # Match the single production APK produced by tools/package-release.ps1.
+          jq -e '
+            [.assets[] | select(.state == "uploaded" and (.name | test("^Brevio-[0-9]+([.][0-9]+)+-arm64[.]apk$")))]
+            | if length == 1 then .[0] else error("Expected one versioned Brevio ARM64 APK") end
+          ' release.json > apk.json
+          asset_id=$(jq -r '.id' apk.json)
+          digest=$(jq -er '.digest | select(test("^sha256:[0-9a-f]{64}$"))' apk.json)
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "$alias_name"
+          echo "${digest#sha256:}  $alias_name" | sha256sum --check
+          tag=$(jq -r '.tag_name' release.json)
+          gh release upload --repo "$GITHUB_REPOSITORY" -- "$tag" "$alias_name"
