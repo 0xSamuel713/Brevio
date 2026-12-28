@@ -1,22 +1,63 @@
 <p align="center">
-  <img src="docs/brevio.svg" width="96" height="96" alt="Brevio app icon">
+  <img src="docs/brevio.svg" width="88" height="88" alt="Brevio app icon">
 </p>
 
-# Brevio – PDF Reader
+<h1 align="center">Brevio – PDF Reader</h1>
 
-Brevio is a free PDF reader for **Android 16 phones and tablets with ARM64 processors**. You can read, search, annotate, fill forms, and add handwritten signatures offline. The app has no ads, subscriptions, mandatory accounts, or behavioral tracking.
+<p align="center">
+  <strong>Read, annotate, and sign PDFs offline on Android 16.</strong><br>
+  Free to use. No ads, subscriptions, or behavioral tracking. No account required.
+</p>
 
-**Version 1.0.0** · API 36 · `arm64-v8a` · [Build from source](#build-from-source) · [Run the checks](#run-the-checks)
+<!-- Update the versioned APK link, version, and size together when publishing a new stable release. -->
+<p align="center">
+  <a href="https://github.com/0xSamuel713/Brevio/releases/download/v1.0/Brevio-1.0.0-arm64.apk"><img src="docs/download-apk.svg" width="272" alt="Download the latest stable Brevio APK for Android 16 ARM64"></a>
+  <br>
+  <strong>v1.0.0</strong> &nbsp;·&nbsp; 10.54 MiB &nbsp;·&nbsp; Android 16 (API 36) &nbsp;·&nbsp; ARM64 only
+  <br>
+  <a href="https://github.com/0xSamuel713/Brevio/releases/latest">Release notes and SHA-256</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#build-from-source">Build from source</a> &nbsp;·&nbsp; <a href="#run-the-checks">Run the checks</a>
+</p>
+
+## Phone and tablet
+
+<p align="center">
+  <a href="docs/screenshots/phone-reader.png"><img src="docs/screenshots/phone-reader.png" width="23%" alt="Phone reader showing After Dusk with page controls and annotation tools along the bottom"></a> <a href="docs/screenshots/tablet-reader.png"><img src="docs/screenshots/tablet-reader.png" width="74%" alt="Tablet reader showing Alpine Lake and Last Light side by side, with page thumbnails on the left and a toolbar on the right"></a>
+</p>
+
+**On a phone**, turn pages, highlight text, or add a note from the bottom toolbar. **On a tablet**, read two pages side by side, jump to a thumbnail, or collapse the thumbnail strip for more room.
+
+<details>
+<summary><strong>View the document library on both screens</strong></summary>
+
+<p align="center">
+  <a href="docs/screenshots/phone-library.png"><img src="docs/screenshots/phone-library.png" width="25%" alt="Phone library with a searchable list of recent PDFs, page numbers, and favorite controls"></a> <a href="docs/screenshots/tablet-library.png"><img src="docs/screenshots/tablet-library.png" width="71%" alt="Tablet library with a navigation sidebar and six illustrated PDF covers in a three-column grid"></a>
+</p>
+
+The phone list shows where you left off in each file. The tablet grid lets you browse by cover and keeps favorites, folders, and cloud files in the sidebar.
+
+</details>
+
+<sub>Captured in Brevio 1.0.0 on an Android 16 emulator using English sample documents. Select a screenshot to see it at full size.</sub>
+
+## Installation
+
+1. [Download the signed APK](https://github.com/0xSamuel713/Brevio/releases/download/v1.0/Brevio-1.0.0-arm64.apk) on an Android 16 phone or tablet with an ARM64 processor (`arm64-v8a`).
+2. Open the downloaded file and follow the Android installation prompts.
+3. Launch **Brevio**, tap **Open PDF**, and choose a document.
+
+**Coming from a 0.x test build?** The official app installs separately. Keep the test app installed to retain its history. To move reading positions and bookmarks, export them from the test app and import them into Brevio for the same PDF.
 
 ## Reading and editing
 
-- **Read on a phone or tablet.** Choose single pages, continuous scrolling, horizontal paging, or a two-page spread. On wide screens, a collapsible thumbnail strip and a side toolbar keep the document in view.
-- **Find your place.** Search text, follow links, use bookmarks, and resume from the last page. Reflow and text-to-speech work with documents that contain extractable text.
-- **Mark up a document.** Highlight, underline, strike out, draw, and add notes. Save a copy or confirm an overwrite when the file provider allows it.
-- **Complete forms.** Fill AcroForm fields and place handwritten signatures. Ink signatures do not provide certificate-based authentication. XFA forms are unsupported.
-- **Organize files.** Browse recent documents, mark favorites, and search folders you grant access to. Android's system file picker handles access to installed cloud providers.
+| Task | What you can do |
+| --- | --- |
+| Read | Choose single pages, continuous scrolling, horizontal paging, or a two-page spread. Use reflow and text-to-speech with extractable text. |
+| Navigate | Search text, follow links, bookmark pages, and resume from the last page. |
+| Annotate | Highlight, underline, strike out, draw, and add notes. Save a copy or confirm an overwrite when the file provider allows it. |
+| Fill and sign | Complete AcroForm fields and add handwritten signatures. Ink signatures do not provide certificate-based authentication. XFA forms are unsupported. |
+| Organize | Browse recent files, mark favorites, and search folders you grant access to. Android's file picker connects to installed cloud providers. |
 
-The interface is available in English, Simplified Chinese, Traditional Chinese, Japanese, and Malay.
+**Interface languages** &nbsp; English · Simplified Chinese · Traditional Chinese · Japanese · Malay
 
 ## Nearby updates
 
@@ -60,7 +101,7 @@ To install the debug build on a connected test device, run the following command
 | Optimized test build | `app.local.pdf` | `assembleRelease` |
 | Production | `app.brevio.reader` | `-PbrevioProduction=true assembleRelease` |
 
-Release builds are unsigned by default. The official private signing key is kept outside this repository. Production and development installations have separate storage, permissions, and update channels. Keep the older app installed if you need its history. To move reading positions and bookmarks, export them from the older app and import them against the same PDF.
+Release builds are unsigned by default. The official private signing key is kept outside this repository. Production and development installations have separate storage, permissions, and update channels.
 
 ## Run the checks
 
