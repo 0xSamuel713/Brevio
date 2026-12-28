@@ -9,11 +9,10 @@
   Free to use. No ads, subscriptions, or behavioral tracking. No account required.
 </p>
 
-<!-- Update the versioned APK link, version, and size together when publishing a new stable release. -->
 <p align="center">
-  <a href="https://github.com/0xSamuel713/Brevio/releases/download/v1.0/Brevio-1.0.0-arm64.apk"><img src="docs/download-apk.svg" width="272" alt="Download the latest stable Brevio APK for Android 16 ARM64"></a>
+  <a href="https://github.com/0xSamuel713/Brevio/releases/latest/download/Brevio-arm64.apk"><img src="docs/download-apk.svg" width="272" alt="Download the latest stable Brevio APK for Android 16 ARM64"></a>
   <br>
-  <strong>v1.0.0</strong> &nbsp;·&nbsp; 10.54 MiB &nbsp;·&nbsp; Android 16 (API 36) &nbsp;·&nbsp; ARM64 only
+  <strong>Latest stable release</strong> &nbsp;·&nbsp; Android 16 (API 36) &nbsp;·&nbsp; ARM64 only
   <br>
   <a href="https://github.com/0xSamuel713/Brevio/releases/latest">Release notes and SHA-256</a> &nbsp;·&nbsp; <a href="#installation">Installation</a> &nbsp;·&nbsp; <a href="#build-from-source">Build from source</a> &nbsp;·&nbsp; <a href="#run-the-checks">Run the checks</a>
 </p>
@@ -41,7 +40,7 @@ The phone list shows where you left off in each file. The tablet grid lets you b
 
 ## Installation
 
-1. [Download the signed APK](https://github.com/0xSamuel713/Brevio/releases/download/v1.0/Brevio-1.0.0-arm64.apk) on an Android 16 phone or tablet with an ARM64 processor (`arm64-v8a`).
+1. [Download the latest signed APK](https://github.com/0xSamuel713/Brevio/releases/latest/download/Brevio-arm64.apk) on an Android 16 phone or tablet with an ARM64 processor (`arm64-v8a`).
 2. Open the downloaded file and follow the Android installation prompts.
 3. Launch **Brevio**, tap **Open PDF**, and choose a document.
 
